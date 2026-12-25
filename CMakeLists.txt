@@ -11,6 +11,6 @@ add_library(${PROJECT_NAME} SHARED
 target_include_directories(${PROJECT_NAME} PRIVATE src)
 
 # Geode SDK
-include(${GEODE_SDK}/cmake/GeodeSDK.cmake)
+include($ENV{GEODE_SDK}/cmake/GeodeSDK.cmake)
 
 setup_geode_mod(${PROJECT_NAME})
