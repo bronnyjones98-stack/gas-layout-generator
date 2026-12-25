@@ -32,3 +32,15 @@ You do **not** need a compiler on your PC. GitHub builds the `.geode` for you:
 - This source was written without a local Geode SDK, so it has not been compiled here. The GitHub Actions build is the first real compile; if a Geode API name changed in 2.2091, the build log will name the exact line and it is usually a one-line fix.
 - "Geode crashed" itself is a Geode install issue (outdated Geode, mod conflict, or a mod built for another GD version). Reinstall the Geode launcher matching 2.2091 and disable other mods one by one. This mod cannot fix Geode's own crashes, but it will not add crashes of its own.
 - Generated levels are layouts: playable and finishable, not decorated event levels. Decoration is simple safe dots only.
+
+
+## One-time setup on GitHub (two manual uploads)
+The automation that pushed this repo cannot write workflow files or binary images, so:
+
+1. **Build workflow**: open `https://github.com/bronnyjones98-stack/gas-layout-generator/new/main/.github/workflows`
+   and create `build.yml` with the contents of `.github/workflows/build.yml` from `gas-layout-generator.zip`.
+   (GitHub web editor: Add file -> Create new file, type `.github/workflows/build.yml`.)
+2. **Logo**: open `resources/logo.png` in the repo, click the pencil/Upload, and upload the real `resources/logo.png`
+   from `gas-layout-generator.zip` (the current one is placeholder base64 text and will not render).
+
+Then Actions -> Build Geode Mod -> download the `.geode` artifact.
