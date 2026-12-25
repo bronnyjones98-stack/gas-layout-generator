@@ -1,0 +1,308 @@
+{
+  "geode": "4.0.0",
+  "id": "bronny.gaslayout",
+  "version": "v1.0.0",
+  "name": "Gas Layout Generator",
+  "developer": "Bronny",
+  "description": "Generates real, playable Geometry Dash layouts straight into the editor. Choose exact length (seconds, blocks, objects or segments), difficulty, speed, objects, decoration and song. Built to stay crash-safe.",
+  "logo": "logo.png",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "settings": {
+    "generate-key": {
+      "type": "keybind",
+      "name": "Generate key",
+      "description": "Key that generates a layout while the editor is open.",
+      "default": "F9"
+    },
+    "length-mode": {
+      "type": "enum",
+      "name": "Length mode",
+      "description": "How the length is decided. Pick one, then use its value below.",
+      "default": 0,
+      "options": ["Exact seconds", "Exact object count", "Exact blocks", "Exact segments"]
+    },
+    "seconds": {
+      "type": "float",
+      "name": "Length: exact seconds",
+      "description": "Exact target level time in seconds (when length mode = seconds).",
+      "default": 45.0,
+      "min": 5.0,
+      "max": 600.0,
+      "slider": true,
+      "precision": 0.1
+    },
+    "blocks": {
+      "type": "int",
+      "name": "Length: exact blocks",
+      "description": "Exact level length in blocks (when length mode = blocks).",
+      "default": 600,
+      "min": 50,
+      "max": 10000
+    },
+    "object-count": {
+      "type": "int",
+      "name": "Length: exact object count",
+      "description": "Exact number of objects to place (when length mode = objects).",
+      "default": 250,
+      "min": 20,
+      "max": 5000
+    },
+    "segments": {
+      "type": "int",
+      "name": "Length: exact segments",
+      "description": "Number of jump cycles (when length mode = segments).",
+      "default": 40,
+      "min": 5,
+      "max": 1000
+    },
+    "difficulty": {
+      "type": "int",
+      "name": "Difficulty",
+      "description": "0 = very easy, 5 = hard, 10 = extreme but still possible. Controls spacing and density.",
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "slider": true
+    },
+    "speed": {
+      "type": "enum",
+      "name": "Gameplay speed",
+      "description": "Speed the level is designed for. Jump distances scale automatically.",
+      "default": 1,
+      "options": ["0.5x", "1x", "2x", "3x", "4x"]
+    },
+    "seed": {
+      "type": "int",
+      "name": "Seed",
+      "description": "0 = random every time. Any other number = the exact same level every time.",
+      "default": 0,
+      "min": 0,
+      "max": 999999999
+    },
+    "gap-blocks": {
+      "type": "int",
+      "name": "Minimum gap between obstacles (blocks)",
+      "description": "0 = automatic from difficulty. Higher = more breathing room.",
+      "default": 0,
+      "min": 0,
+      "max": 30
+    },
+    "min-jump-clearance": {
+      "type": "int",
+      "name": "Jump clearance (blocks)",
+      "description": "Guaranteed empty blocks after every spike so it is never impossible.",
+      "default": 4,
+      "min": 2,
+      "max": 20
+    },
+    "no-double-spikes": {
+      "type": "bool",
+      "name": "No impossible spike pairs",
+      "description": "Never place two spikes closer than one jump apart.",
+      "default": true
+    },
+    "allow-spikes": {
+      "type": "bool",
+      "name": "Allow spikes",
+      "description": "Include spike obstacles.",
+      "default": true
+    },
+    "spike-chance": {
+      "type": "float",
+      "name": "Spike chance",
+      "description": "How often a spike is chosen instead of a platform (0-1).",
+      "default": 0.35,
+      "min": 0.0,
+      "max": 1.0,
+      "slider": true,
+      "precision": 2
+    },
+    "allow-platforms": {
+      "type": "bool",
+      "name": "Allow platforms",
+      "description": "Include raised block platforms.",
+      "default": true
+    },
+    "min-platform-width": {
+      "type": "int",
+      "name": "Min platform width (blocks)",
+      "description": "Smallest platform the generator can place.",
+      "default": 2,
+      "min": 1,
+      "max": 12
+    },
+    "max-platform-width": {
+      "type": "int",
+      "name": "Max platform width (blocks)",
+      "description": "Largest platform the generator can place.",
+      "default": 5,
+      "min": 1,
+      "max": 20
+    },
+    "max-height": {
+      "type": "int",
+      "name": "Max platform height (blocks)",
+      "description": "Highest platform the generator can build.",
+      "default": 3,
+      "min": 0,
+      "max": 10
+    },
+    "allow-orbs": {
+      "type": "bool",
+      "name": "Allow orbs",
+      "description": "Add yellow jump orbs.",
+      "default": false
+    },
+    "allow-pads": {
+      "type": "bool",
+      "name": "Allow jump pads",
+      "description": "Add yellow jump pads.",
+      "default": false
+    },
+    "flat-ground": {
+      "type": "bool",
+      "name": "Block floor",
+      "description": "Build a solid block floor under the level.",
+      "default": true
+    },
+    "ceiling": {
+      "type": "bool",
+      "name": "Ceiling",
+      "description": "Build a block ceiling above the level.",
+      "default": false
+    },
+    "decorative": {
+      "type": "bool",
+      "name": "Add decoration",
+      "description": "Add safe, non-solid decoration objects (never affects gameplay).",
+      "default": true
+    },
+    "deco-density": {
+      "type": "int",
+      "name": "Decoration density",
+      "description": "How much decoration to add (0-100).",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "slider": true
+    },
+    "mirror": {
+      "type": "bool",
+      "name": "Mirror level",
+      "description": "Flip the finished layout left to right.",
+      "default": false
+    },
+    "safe-start": {
+      "type": "bool",
+      "name": "Safe start",
+      "description": "Leave an empty runway before the first obstacle.",
+      "default": true
+    },
+    "start-runway": {
+      "type": "int",
+      "name": "Start runway (blocks)",
+      "description": "Clear blocks at the start of the level.",
+      "default": 8,
+      "min": 0,
+      "max": 60
+    },
+    "safe-end": {
+      "type": "bool",
+      "name": "Safe finish",
+      "description": "Leave the last blocks clear so the level can be finished.",
+      "default": true
+    },
+    "end-runway": {
+      "type": "int",
+      "name": "End runway (blocks)",
+      "description": "Clear blocks at the end of the level.",
+      "default": 6,
+      "min": 0,
+      "max": 60
+    },
+    "change-song": {
+      "type": "bool",
+      "name": "Change song",
+      "description": "Set the level's song when generating.",
+      "default": false
+    },
+    "song-id": {
+      "type": "int",
+      "name": "Song ID",
+      "description": "Newgrounds song ID to use.",
+      "default": 0,
+      "min": 0,
+      "max": 99999999
+    },
+    "custom-song": {
+      "type": "bool",
+      "name": "Use custom song ID",
+      "description": "Also set the custom song ID field (newer GD builds).",
+      "default": false
+    },
+    "custom-song-id": {
+      "type": "int",
+      "name": "Custom song ID",
+      "description": "Custom song ID used when the option above is on.",
+      "default": 0,
+      "min": 0,
+      "max": 99999999
+    },
+    "song-offset": {
+      "type": "int",
+      "name": "Song offset (ms)",
+      "description": "Milliseconds to shift the song start.",
+      "default": 0,
+      "min": 0,
+      "max": 60000
+    },
+    "crash-guard": {
+      "type": "bool",
+      "name": "Crash guard",
+      "description": "Catch every generator error and show a notification instead of crashing the game.",
+      "default": true
+    },
+    "show-summary": {
+      "type": "bool",
+      "name": "Show summary popup",
+      "description": "Show object count, blocks, seconds and seed after generating.",
+      "default": true
+    },
+    "object-count-warning": {
+      "type": "bool",
+      "name": "Warn above 3000 objects",
+      "description": "Warn before generating very heavy levels.",
+      "default": true
+    },
+    "preset": {
+      "type": "enum",
+      "name": "Quick preset",
+      "description": "Apply a preset difficulty and length profile.",
+      "default": 0,
+      "options": ["None", "Easy daily", "Medium flow", "Hard demon", "Extreme (still possible)"]
+    },
+    "preset-apply": {
+      "type": "bool",
+      "name": "Preset overrides difficulty",
+      "description": "When on, the quick preset wins over the difficulty slider.",
+      "default": false
+    },
+    "ground-color": {
+      "type": "color",
+      "name": "Editor ground tint",
+      "description": "Optional tint for the editor background while generating.",
+      "default": "#1e1e2e"
+    },
+    "debug-log": {
+      "type": "bool",
+      "name": "Verbose log",
+      "description": "Log every generator step to the Geode console.",
+      "default": false
+    }
+  }
+}
